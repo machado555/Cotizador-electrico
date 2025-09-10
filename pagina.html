@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cotización de Instalaciones Eléctricas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 500px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 15px;
+      background: #25D366;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #20b857;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>⚡ Cotizá tu Instalación ⚡</h2>
+    <form id="quoteForm">
+      <label for="name">Nombre</label>
+      <input type="text" id="name" required>
+
+      <label for="address">Dirección / Zona</label>
+      <input type="text" id="address" required>
+
+      <label for="service">Tipo de Servicio</label>
+      <select id="service" required>
+        <option value="Instalación nueva">Instalación nueva</option>
+        <option value="Reparación">Reparación</option>
+        <option value="Mantenimiento">Mantenimiento</option>
+        <option value="Otro">Otro</option>
+      </select>
+
+      <label for="message">Mensaje adicional</label>
+      <textarea id="message" rows="4"></textarea>
+
+      <button type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function(e){
+      e.preventDefault();
+
+      const name = document.getElementById("name").value;
+      const address = document.getElementById("address").value;
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value;
+
+      const text = `Hola! Mi nombre es ${name}.\nZona: ${address}.\nServicio: ${service}.\nDetalle: ${message}`;
+
+      const phone = "5491138602158"; // <-- PONÉ TU NÚMERO AQUÍ en formato internacional
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
