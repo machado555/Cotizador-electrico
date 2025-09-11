@@ -33,13 +33,13 @@
       gap: 20px;
       padding: 0 20px;
     }
-    .services {
+    .services, .contact, .quote {
       background: #1e1e1e;
       padding: 20px;
       border-radius: 12px;
       box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
-    .services h2 {
+    .services h2, .quote h2 {
       color: #ffcc00;
       margin-bottom: 10px;
     }
@@ -50,10 +50,7 @@
     .contact {
       background: #fff;
       color: #000;
-      padding: 20px;
-      border-radius: 12px;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
     .contact h2 {
       background: #000;
@@ -61,12 +58,6 @@
       padding: 10px;
       border-radius: 6px;
       margin-bottom: 15px;
-    }
-    .contact a {
-      display: block;
-      margin: 10px 0;
-      color: #000;
-      text-decoration: none;
     }
     .contact button {
       margin-top: 10px;
@@ -84,10 +75,6 @@
     .quote {
       max-width: 600px;
       margin: 40px auto;
-      background: #1e1e1e;
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
     .quote h2 {
       text-align: center;
@@ -122,6 +109,22 @@
     }
     button.send:hover {
       background: #20b857;
+    }
+
+    /* 📲 Versión para celulares */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr; /* todo en una columna */
+      }
+      header h1 {
+        font-size: 28px;
+      }
+      .quote {
+        margin: 20px;
+      }
+      .contact img {
+        width: 120px;
+      }
     }
   </style>
 </head>
@@ -198,7 +201,7 @@
       text += `📸 *Por favor, adjuntá una foto de la instalación o el área a trabajar para agilizar la cotización.*\n\n`;
       text += `✅ Enviado desde el *Cotizador Online*`;
 
-      const phone = "5491138602158"; // <-- PONÉ TU NÚMERO AQUÍ
+      const phone = "5491138602158"; 
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
       window.open(url, "_blank");
