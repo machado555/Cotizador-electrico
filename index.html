@@ -3,41 +3,113 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cotización de Instalaciones Eléctricas</title>
+  <title>Servicios Eléctricos - Cotizador</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f5f5f5;
+      background: #121212;
+      color: #f1f1f1;
       margin: 0;
       padding: 0;
     }
+    header {
+      background: #1e1e1e;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 36px;
+      color: #ffcc00;
+    }
+    header p {
+      color: #ddd;
+      font-size: 18px;
+    }
     .container {
-      max-width: 500px;
-      background: #fff;
-      margin: 40px auto;
+      max-width: 1100px;
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 20px;
+      padding: 0 20px;
+    }
+    .services {
+      background: #1e1e1e;
       padding: 20px;
       border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
     }
-    h2 {
+    .services h2 {
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+    .services ul {
+      list-style: disc;
+      margin-left: 20px;
+    }
+    .contact {
+      background: #fff;
+      color: #000;
+      padding: 20px;
+      border-radius: 12px;
       text-align: center;
-      color: #333;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .contact h2 {
+      background: #000;
+      color: #ffcc00;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .contact a {
+      display: block;
+      margin: 10px 0;
+      color: #000;
+      text-decoration: none;
+    }
+    .contact button {
+      margin-top: 10px;
+      background: #000;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .contact img {
+      margin-top: 15px;
+      width: 150px;
+    }
+    .quote {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .quote h2 {
+      text-align: center;
+      color: #00ffcc;
     }
     label {
       display: block;
       margin-top: 15px;
       font-weight: bold;
-      color: #444;
+      color: #ddd;
     }
     input, select, textarea {
       width: 100%;
       padding: 10px;
       margin-top: 5px;
-      border: 1px solid #ccc;
+      border: 1px solid #444;
       border-radius: 8px;
       font-size: 14px;
+      background: #2a2a2a;
+      color: #f1f1f1;
     }
-    button {
+    button.send {
       margin-top: 20px;
       width: 100%;
       padding: 15px;
@@ -48,33 +120,62 @@
       font-size: 16px;
       cursor: pointer;
     }
-    button:hover {
+    button.send:hover {
       background: #20b857;
     }
   </style>
 </head>
 <body>
+  <header>
+    <h1>⚡ SERVICIOS ELÉCTRICOS ⚡</h1>
+    <p>Soluciones rápidas y seguras para tu hogar y negocio</p>
+  </header>
+
   <div class="container">
-    <h2>⚡ Cotizá tu Instalación ⚡</h2>
+    <div class="services">
+      <h2>REALIZAMOS:</h2>
+      <ul>
+        <li><b>Diagnóstico de fallas</b> — informe claro y presupuesto sin cargo.</li>
+        <li><b>Reparación de cortocircuitos</b> y mejoras de seguridad.</li>
+        <li><b>Instalaciones eléctricas nuevas</b> y mantenimiento preventivo.</li>
+        <li><b>Mejoras y modernización de tableros</b> para mayor eficiencia.</li>
+      </ul>
+      <p><i>Consejo: Para trabajos en industrias o grandes instalaciones, solicitá visita técnica.</i></p>
+    </div>
+
+    <div class="contact">
+      <h2>CONTACTO</h2>
+      <p>📞 +54 11 3860-2158</p>
+      <a href="https://machado555.github.io/Cotizador-electrico/" target="_blank">🌐 machado555.github.io</a>
+      <button onclick="window.open('https://wa.me/5491138602158','_blank')">📲 Abrir WhatsApp</button>
+      <img src="qr.png" alt="QR para WhatsApp">
+    </div>
+  </div>
+
+  <div class="quote">
+    <h2>📝 Cotizá tu instalación</h2>
     <form id="quoteForm">
       <label for="name">Nombre</label>
       <input type="text" id="name" required>
 
-      <label for="address">Dirección / Zona</label>
+      <label for="address">Dirección</label>
       <input type="text" id="address" required>
+
+      <label for="locality">Localidad</label>
+      <input type="text" id="locality" required>
 
       <label for="service">Tipo de Servicio</label>
       <select id="service" required>
-        <option value="Instalación nueva">Instalación nueva</option>
-        <option value="Reparación">Reparación</option>
-        <option value="Mantenimiento">Mantenimiento</option>
-        <option value="Otro">Otro</option>
+        <option value="Instalación nueva">Instalación nueva ⚡</option>
+        <option value="Reparación">Reparación 🔧</option>
+        <option value="Mantenimiento">Mantenimiento 🛠️</option>
+        <option value="Otro">Otro 📌</option>
       </select>
 
       <label for="message">Mensaje adicional</label>
-      <textarea id="message" rows="4"></textarea>
+      <textarea id="message" rows="4" placeholder="Ej: cantidad de ambientes, descripción del problema, etc."></textarea>
 
-      <button type="submit">Enviar por WhatsApp</button>
+      <button type="submit" class="send">Enviar por WhatsApp</button>
     </form>
   </div>
 
@@ -84,12 +185,20 @@
 
       const name = document.getElementById("name").value;
       const address = document.getElementById("address").value;
+      const locality = document.getElementById("locality").value;
       const service = document.getElementById("service").value;
       const message = document.getElementById("message").value;
 
-      const text = `Hola! Mi nombre es ${name}.\nZona: ${address}.\nServicio: ${service}.\nDetalle: ${message}`;
+      let text = `👋 Hola! Quiero solicitar una *cotización*.\n\n`;
+      text += `*👤 Nombre:* ${name}\n`;
+      text += `*📍 Dirección:* ${address}\n`;
+      text += `*🏠 Localidad:* ${locality}\n`;
+      text += `*🔌 Servicio:* ${service}\n`;
+      text += `*📝 Detalle:* ${message}\n\n`;
+      text += `📸 *Por favor, adjuntá una foto de la instalación o el área a trabajar para agilizar la cotización.*\n\n`;
+      text += `✅ Enviado desde el *Cotizador Online*`;
 
-      const phone = "5491138602158"; // <-- PONÉ TU NÚMERO AQUÍ en formato internacional
+      const phone = "5491138602158"; // <-- PONÉ TU NÚMERO AQUÍ
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
 
       window.open(url, "_blank");
